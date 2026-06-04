@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Egypt Map Viewer</title>
+
+  <!-- ArcGIS Maps SDK -->
+  <link rel="stylesheet" href="https://js.arcgis.com/4.29/esri/themes/light/main.css" />
+  <script src="https://js.arcgis.com/4.29/"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAV BAR -->
+  <div id="top-bar">
+    <div id="app-title">
+      <span id="title-icon"></span>
+      <span>Egypt Map Viewer</span>
+    </div>
+    <div id="nav-buttons">
+      <button class="nav-btn active" onclick="showPanel('layers-panel', this)">Layers</button>
+      <button class="nav-btn" onclick="showPanel('search-panel', this)">Search</button>
+      <button class="nav-btn" onclick="showPanel('stats-panel', this)">Statistics</button>
+      <button class="nav-btn" onclick="showPanel('report-panel', this)">Report</button>
+      <button class="nav-btn" onclick="showPanel('legend-panel', this)">Legend</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
+
+    <!-- LEFT SIDE PANEL -->
+    <div id="side-panel">
+
+      <!-- Layers Panel -->
+      <div id="layers-panel" class="panel-section active-panel">
+        <h3 class="panel-title">Map Layers</h3>
+        <div class="layer-item">
+          <input type="checkbox" id="chk-gov" checked onchange="toggleLayer('egypt', this.checked)" />
+          <label for="chk-gov">Egypt Governorates</label>
+        </div>
+        <div class="layer-item">
+          <input type="checkbox" id="chk-complaints" checked onchange="toggleLayer('complaints', this.checked)" />
+          <label for="chk-complaints">Complaints</label>
+        </div>
+
+        <hr class="divider" />
+
+        <h3 class="panel-title">Basemap</h3>
+        <select id="basemap-select" onchange="changeBasemap(this.value)">
+          <option value="streets">Streets</option>
+          <option value="satellite">Satellite</option>
+          <option value="topo-vector">Topographic</option>
+          <option value="gray-vector" selected>Gray</option>
+          <option value="osm">OpenStreetMap</option>
+        </select>
+      </div>
+
+      <!-- Search Panel -->
+      <div id="search-panel" class="panel-section" style="display:none">
+        <h3 class="panel-title">Search Governorate</h3>
+        <div id="search-container">
+          <input type="text" id="search-input" placeholder="Type name in Arabic or English..." oninput="searchGov(this.value)" />
+          <div id="search-results"></div>
+        </div>
+      </div>
+
+      <!-- Stats Panel -->
+      <div id="stats-panel" class="panel-section" style="display:none">
+        <h3 class="panel-title">Statistics</h3>
+        <div class="stat-box">
+          <div class="stat-num" id="total-gov">--</div>
+          <div class="stat-label">Total Governorates</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="visible-gov">--</div>
+          <div class="stat-label">Visible Now</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="total-pop">--</div>
+          <div class="stat-label">Population in View</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="complaint-count">--</div>
+          <div class="stat-label">Total Complaints</div>
+        </div>
+      </div>
+
+      <!-- Report Panel -->
+      <div id="report-panel" class="panel-section" style="display:none">
+        <h3 class="panel-title">Submit Complaint</h3>
+
+        <label class="form-label">Complaint Type</label>
+        <select id="complaint-type">
+          <option value="0">Illegal Construction</option>
+          <option value="1">Road Problem</option>
+        </select>
+
+        <label class="form-label">Description</label>
+        <textarea id="complaint-desc" rows="4" placeholder="Describe the issue..."></textarea>
+
+        <button id="pick-location-btn" onclick="startPickingLocation()">
+           Pick Location on Map
+        </button>
+
+        <div id="location-status"></div>
+
+        <button id="submit-btn" onclick="submitComplaint()" disabled>
+          ✅ Submit
+        </button>
+
+        <div id="submit-msg" style="display:none"></div>
+      </div>
+
+      <!-- Legend Panel -->
+      <div id="legend-panel" class="panel-section" style="display:none">
+        <h3 class="panel-title">Legend</h3>
+        <p class="legend-subtitle">Population by Governorate</p>
+        <div class="legend-item"><span class="legend-color" style="background:#1a6b3c"></span> Less than 143,000</div>
+        <div class="legend-item"><span class="legend-color" style="background:#5aab7a"></span> 143,000 – 2.7M</div>
+        <div class="legend-item"><span class="legend-color" style="background:#e8e8e8"></span> 2.7M – 5.3M</div>
+        <div class="legend-item"><span class="legend-color" style="background:#9b6db5"></span> 5.3M – 7.9M</div>
+        <div class="legend-item"><span class="legend-color" style="background:#5a1f7a"></span> More than 7.9M</div>
+
+        <p class="legend-subtitle" style="margin-top:16px">Complaint Types</p>
+        <div class="legend-item"><span class="legend-dot" style="background:#e63030"></span> Illegal Construction</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#1565c0"></span> Road Problem</div>
+      </div>
+
+    </div>
+
+    <!-- MAP -->
+    <div id="map-container">
+      <div id="viewDiv"></div>
+
+      <!-- small info tooltip on hover -->
+      <div id="map-tooltip" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
