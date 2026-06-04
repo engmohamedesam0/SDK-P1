@@ -1,4 +1,4 @@
-/* ========== RESET ========== */
+/* ========== RESET  */
 * {
   margin: 0;
   padding: 0;
@@ -15,7 +15,7 @@ body {
   overflow: hidden;
 }
 
-/* ========== TOP BAR ========== */
+/* ========== TOP BAR */
 #top-bar {
   background-color: #0e6b72;
   color: white;
@@ -65,14 +65,14 @@ body {
   font-weight: bold;
 }
 
-/* ========== MAIN LAYOUT ========== */
+/* ========== MAIN LAYOUT  */
 #main-content {
   display: flex;
   flex: 1;
   overflow: hidden;
 }
 
-/* ========== SIDE PANEL ========== */
+/* ========== SIDE PANEL = */
 #side-panel {
   width: 280px;
   min-width: 280px;
@@ -83,7 +83,6 @@ body {
 }
 
 .panel-section {
-  /* shown/hidden via JS */
 }
 
 .panel-title {
@@ -95,7 +94,7 @@ body {
   border-bottom: 2px solid #f47c20;
 }
 
-/* ========== LAYERS ========== */
+/* ========== LAYERS = */
 .layer-item {
   display: flex;
   align-items: center;
@@ -132,7 +131,7 @@ body {
   outline: 2px solid #0e6b72;
 }
 
-/* ========== SEARCH ========== */
+/* ========== SEARCH = */
 #search-input {
   width: 100%;
   padding: 8px 10px;
@@ -168,7 +167,7 @@ body {
   background: #cde8ea;
 }
 
-/* ========== STATS ========== */
+/* ====== STATS  */
 .stat-box {
   background: linear-gradient(135deg, #0e6b72, #0a5058);
   color: white;
@@ -190,7 +189,7 @@ body {
   margin-top: 4px;
 }
 
-/* ========== REPORT FORM ========== */
+/* ========== REPORT FORM = */
 .form-label {
   display: block;
   font-size: 13px;
@@ -285,7 +284,7 @@ body {
   border: 1px solid #f5c6cb;
 }
 
-/* ========== LEGEND ========== */
+/* ====== LEGEND =*/
 .legend-subtitle {
   font-size: 13px;
   font-weight: 600;
@@ -318,7 +317,7 @@ body {
   flex-shrink: 0;
 }
 
-/* ========== MAP ========== */
+/* === MAP === */
 #map-container {
   flex: 1;
   position: relative;
@@ -341,7 +340,7 @@ body {
   max-width: 200px;
 }
 
-/* ========== SCROLLBAR ========== */
+/* ==== SCROLLBAR === */
 #side-panel::-webkit-scrollbar {
   width: 6px;
 }

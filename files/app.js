@@ -12,7 +12,6 @@ var clickHandler = null;
 var pickedPoint = null;
 var pendingMarker = null;
 
-// ---- load everything when page is ready ----
 require([
   "esri/config",
   "esri/Map",
@@ -37,15 +36,12 @@ require([
   Graphic
 ) {
 
-  // set API key
   esriConfig.apiKey = MY_API_KEY;
 
-  // create the map
   myMap = new Map({
     basemap: "gray-vector"
   });
 
-  // create the map view
   myView = new MapView({
     container: "viewDiv",
     map: myMap,
@@ -110,7 +106,6 @@ require([
     ]
   });
 
-  // ---- EGYPT GOVERNORATES LAYER ----
   egyptLayer = new FeatureLayer({
     url: EGYPT_LAYER,
     title: "Egypt Governorates",
@@ -131,7 +126,6 @@ require([
     }
   });
 
-  // ---- COMPLAINTS RENDERER ----
   var complaintsRenderer = new UniqueValueRenderer({
     field: "IssueType",
     uniqueValueInfos: [
@@ -158,7 +152,6 @@ require([
     ]
   });
 
-  // ---- COMPLAINTS LAYER ----
   complaintsLayer = new FeatureLayer({
     url: COMPLAINTS_LAYER,
     title: "Complaints",
@@ -170,15 +163,12 @@ require([
     }
   });
 
-  // add layers to map
   myMap.addMany([egyptLayer, complaintsLayer]);
 
-  // wait until egypt layer loads then get stats
   egyptLayer.when(function() {
     loadStats();
   });
 
-  // watch when map stops moving - update visible stats
   myView.watch("stationary", function(isStationary) {
     if (isStationary == true) {
       updateVisibleStats();
@@ -218,12 +208,10 @@ require([
     });
   };
 
-  // ---- BASEMAP CHANGE ----
   window.changeBasemap = function(basemapName) {
     myMap.basemap = basemapName;
   };
 
-  // ---- LAYER TOGGLE ----
   window.toggleLayer = function(layerName, isVisible) {
     if (layerName == "egypt") {
       egyptLayer.visible = isVisible;
@@ -232,14 +220,12 @@ require([
     }
   };
 
-  // ---- LOAD STATS ----
   function loadStats() {
     var q = {where: "1=1"};
     egyptLayer.queryFeatureCount(q).then(function(count) {
       document.getElementById("total-gov").textContent = count;
     });
 
-    // complaints count
     complaintsLayer.queryFeatureCount({where: "1=1"}).then(function(count) {
       document.getElementById("complaint-count").textContent = count;
     }).catch(function() {
@@ -276,7 +262,6 @@ require([
     });
   }
 
-  // ---- PICK LOCATION FROM MAP ----
   window.startPickingLocation = function() {
     var btn = document.getElementById("pick-location-btn");
 
@@ -294,7 +279,6 @@ require([
       return;
     }
 
-    // start picking
     isPicking = true;
     btn.textContent = "❌ Cancel";
     btn.classList.add("picking");
@@ -305,12 +289,10 @@ require([
       event.stopPropagation();
       pickedPoint = event.mapPoint;
 
-      // remove old marker
       if (pendingMarker) {
         myView.graphics.remove(pendingMarker);
       }
 
-      // add new marker
       pendingMarker = new Graphic({
         geometry: pickedPoint,
         symbol: new SimpleMarkerSymbol({
@@ -322,7 +304,6 @@ require([
       });
       myView.graphics.add(pendingMarker);
 
-      // stop picking mode
       isPicking = false;
       btn.textContent = "📍 Pick Location on Map";
       btn.classList.remove("picking");
@@ -335,7 +316,6 @@ require([
     });
   };
 
-  // check if we can enable submit button
   window.checkSubmitReady = function() {
     var desc = document.getElementById("complaint-desc").value.trim();
     var btn = document.getElementById("submit-btn");
@@ -346,12 +326,10 @@ require([
     }
   };
 
-  // add event listener for textarea
   document.getElementById("complaint-desc").addEventListener("input", function() {
     window.checkSubmitReady();
   });
 
-  // ---- SUBMIT COMPLAINT ----
   window.submitComplaint = function() {
     var btn = document.getElementById("submit-btn");
     var msgDiv = document.getElementById("submit-msg");
@@ -362,7 +340,6 @@ require([
     var typeVal = Number(document.getElementById("complaint-type").value);
     var desc = document.getElementById("complaint-desc").value.trim();
 
-    // get current date/time
     var now = new Date();
     var dateStr = now.getFullYear() + "-" + 
                   String(now.getMonth()+1).padStart(2,"0") + "-" + 
@@ -387,12 +364,10 @@ require([
         throw editResult.error;
       }
 
-      // success
       msgDiv.textContent = "✅ Complaint submitted successfully!";
       msgDiv.className = "success";
       msgDiv.style.display = "block";
 
-      // reset the form
       document.getElementById("complaint-desc").value = "";
       document.getElementById("complaint-type").value = "0";
       if (pendingMarker) {
@@ -404,7 +379,6 @@ require([
 
       btn.textContent = "✅ Submit";
 
-      // hide message after 4 seconds
       setTimeout(function() {
         msgDiv.style.display = "none";
       }, 4000);
@@ -419,25 +393,21 @@ require([
     });
   };
 
-}); // end require
+}); 
 
 
-// ---- PANEL SWITCH FUNCTION ----
-// this is outside require because it only deals with HTML
+
 function showPanel(panelId, clickedBtn) {
-  // hide all panels
   var allPanels = document.querySelectorAll(".panel-section");
   allPanels.forEach(function(p) {
     p.style.display = "none";
   });
 
-  // remove active from all buttons
   var allBtns = document.querySelectorAll(".nav-btn");
   allBtns.forEach(function(b) {
     b.classList.remove("active");
   });
 
-  // show selected panel
   document.getElementById(panelId).style.display = "block";
   clickedBtn.classList.add("active");
 }
