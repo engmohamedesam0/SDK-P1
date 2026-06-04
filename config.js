@@ -3,4 +3,4 @@ var MY_API_KEY =  "AAPTaZ2915IbQ3NWVXeViIycwaA..YizEJdL4rBb17_xW-dFOvlzYlJIx2hnC
 
 var EGYPT_LAYER = "https://services3.arcgis.com/bUJgESdKJL8pXNx5/arcgis/rest/services/Egypt_Gov/FeatureServer";
 
-var COMPLAINTS_LAYER = "YOUR_FEATURE_LAYER_URL_HERE";
+var COMPLAINTS_LAYER = "https://services3.arcgis.com/bUJgESdKJL8pXNx5/arcgis/rest/services/Repoting/FeatureServer";
